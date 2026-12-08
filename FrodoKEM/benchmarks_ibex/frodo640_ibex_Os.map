@@ -1,0 +1,138 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 __stack_size = DEFINED(__stack_size) ? __stack_size : 512
+       0        0        0     1 __stack_top = (ORIGIN(DMEM) + LENGTH(DMEM)) & ~15
+      80       80     3638     4 .text
+      80       80       3c     1         /tmp/crt0-dca880.o:(.text.start)
+      80       80        0     1                 .Lpcrel_hi0
+      80       80        0     1                 $x
+      80       80       3c     1                 _start
+      88       88        0     1                 .Lpcrel_hi1
+      90       90        0     1                 .Lpcrel_hi2
+      98       98        0     1                 .Lpcrel_hi3
+      bc       bc      2d0     4         /tmp/frodo640-e4283a.o:(.text.crypto_kem_keypair_Frodo640)
+      bc       bc        0     1                 $x
+      bc       bc      2d0     1                 crypto_kem_keypair_Frodo640
+     38c      38c       80     4         /tmp/frodo640-e4283a.o:(.text.frodo_sample_n)
+     38c      38c        0     1                 $x
+     38c      38c       80     1                 frodo_sample_n
+     40c      40c      174     4         /tmp/frodo640-e4283a.o:(.text.frodo_mul_add_as_plus_e)
+     40c      40c        0     1                 $x
+     40c      40c      174     1                 frodo_mul_add_as_plus_e
+     580      580      4d8     4         /tmp/frodo640-e4283a.o:(.text.crypto_kem_enc_Frodo640)
+     580      580        0     1                 $x
+     580      580      4d8     1                 crypto_kem_enc_Frodo640
+     a58      a58      158     4         /tmp/frodo640-e4283a.o:(.text.frodo_mul_add_sa_plus_e)
+     a58      a58        0     1                 $x
+     a58      a58      158     1                 frodo_mul_add_sa_plus_e
+     bb0      bb0       ac     4         /tmp/frodo640-e4283a.o:(.text.frodo_mul_add_sb_plus_e)
+     bb0      bb0        0     1                 $x
+     bb0      bb0       ac     1                 frodo_mul_add_sb_plus_e
+     c5c      c5c       58     4         /tmp/frodo640-e4283a.o:(.text.frodo_key_encode)
+     c5c      c5c        0     1                 $x
+     c5c      c5c       58     1                 frodo_key_encode
+     cb4      cb4      64c     4         /tmp/frodo640-e4283a.o:(.text.crypto_kem_dec_Frodo640)
+     cb4      cb4        0     1                 $x
+     cb4      cb4      64c     1                 crypto_kem_dec_Frodo640
+    1300     1300       a0     4         /tmp/frodo640-e4283a.o:(.text.frodo_mul_bs)
+    1300     1300        0     1                 $x
+    1300     1300       a0     1                 frodo_mul_bs
+    13a0     13a0       8c     4         /tmp/frodo640-e4283a.o:(.text.frodo_key_decode)
+    13a0     13a0        0     1                 $x
+    13a0     13a0       8c     1                 frodo_key_decode
+    142c     142c      11c     4         /tmp/util-c852df.o:(.text.frodo_pack)
+    142c     142c        0     1                 $x
+    142c     142c      11c     1                 frodo_pack
+    1548     1548      130     4         /tmp/util-c852df.o:(.text.frodo_unpack)
+    1548     1548        0     1                 $x
+    1548     1548      130     1                 frodo_unpack
+    1678     1678       4c     4         /tmp/util-c852df.o:(.text.ct_verify)
+    1678     1678        0     1                 $x
+    1678     1678       4c     1                 ct_verify
+    16c4     16c4       38     4         /tmp/util-c852df.o:(.text.ct_select)
+    16c4     16c4        0     1                 $x
+    16c4     16c4       38     1                 ct_select
+    16fc     16fc       18     4         /tmp/util-c852df.o:(.text.clear_bytes)
+    16fc     16fc        0     1                 $x
+    16fc     16fc       18     1                 clear_bytes
+    1714     1714     1820     4         /tmp/fips202-b64544.o:(.text.KeccakF1600_StatePermute)
+    1714     1714        0     1                 $x
+    1714     1714     1820     1                 KeccakF1600_StatePermute
+    2f34     2f34      280     4         /tmp/fips202-b64544.o:(.text.keccak_absorb)
+    2f34     2f34      280     1                 keccak_absorb
+    2f34     2f34        0     1                 $x
+    31b4     31b4      100     4         /tmp/fips202-b64544.o:(.text.keccak_squeezeblocks)
+    31b4     31b4      100     1                 keccak_squeezeblocks
+    31b4     31b4        0     1                 $x
+    32b4     32b4      160     4         /tmp/fips202-b64544.o:(.text.shake128)
+    32b4     32b4        0     1                 $x
+    32b4     32b4      160     1                 shake128
+    3414     3414       28     4         /tmp/shim-c6432d.o:(.text.memcpy)
+    3414     3414        0     1                 $x
+    3414     3414       28     1                 memcpy
+    343c     343c       20     4         /tmp/shim-c6432d.o:(.text.memset)
+    343c     343c        0     1                 $x
+    343c     343c       20     1                 memset
+    345c     345c       6c     4         /tmp/shim-c6432d.o:(.text.randombytes)
+    345c     345c        0     1                 $x
+    345c     345c       6c     1                 randombytes
+    34c8     34c8       f0     4         /tmp/shim-c6432d.o:(.text.__udivdi3)
+    34c8     34c8        0     1                 $x
+    34c8     34c8       f0     1                 __udivdi3
+    35b8     35b8      100     4         /tmp/main-01acb9.o:(.text.main)
+    35b8     35b8        0     1                 $x
+    35b8     35b8      100     1                 main
+    36b8     36b8        0     1         . = ALIGN(4)
+80000000 80000000       c0     8 .rodata
+80000000 80000000       c0     8         /tmp/fips202-b64544.o:(.rodata.KeccakF_RoundConstants)
+80000000 80000000       c0     1                 KeccakF_RoundConstants
+80000000 80000000        0     1                 $d
+800000c0 800000c0        0     1         . = ALIGN(4)
+800000c0 800000c0       20     4 .data
+800000c0 800000c0        0     1         __data_start = .
+800000c0 800000c0       1c     2         /tmp/frodo640-e4283a.o:(.data..L_MergedGlobals)
+800000c0 800000c0       1c     1                 .L_MergedGlobals
+800000c0 800000c0        0     1                 $d
+800000c0 800000c0        2     1                 CDF_TABLE_LEN
+800000c2 800000c2       1a     1                 CDF_TABLE
+800000dc 800000dc        4     4         /tmp/shim-c6432d.o:(.data.rng_state)
+800000dc 800000dc        4     1                 rng_state
+800000dc 800000dc        0     1                 $d
+800000e0 800000e0        0     1         . = ALIGN(4)
+800000e0 800000e0        0     1         __data_end = .
+800000e0 800000e0        0     1 __global_pointer$ = __data_start + 0x400
+800000e0 800000e0     c190     4 .bss
+800000e0 800000e0        0     1         __bss_start = .
+800000e0 800000e0     2800     2         /tmp/frodo640-e4283a.o:(.bss.crypto_kem_dec_Frodo640.S)
+800000e0 800000e0     2800     1                 crypto_kem_dec_Frodo640.S
+800000e0 800000e0        0     1                 $d
+800028e0 800028e0     2590     1         /tmp/main-01acb9.o:(.bss.pk)
+800028e0 800028e0     2590     1                 pk
+800028e0 800028e0        0     1                 $d
+80004e70 80004e70     4db0     1         /tmp/main-01acb9.o:(.bss.sk)
+80004e70 80004e70     4db0     1                 sk
+80004e70 80004e70        0     1                 $d
+80009c20 80009c20     2618     1         /tmp/main-01acb9.o:(.bss.ct)
+80009c20 80009c20     2618     1                 ct
+80009c20 80009c20        0     1                 $d
+8000c238 8000c238       38     4         /tmp/main-01acb9.o:(.bss..L_MergedGlobals)
+8000c238 8000c238       38     1                 .L_MergedGlobals
+8000c238 8000c238        0     1                 $d
+8000c238 8000c238       10     1                 ss_encap
+8000c248 8000c248       10     1                 ss_decap
+8000c258 8000c258       18     1                 frodo_result
+8000c270 8000c270        0     1         . = ALIGN(4)
+8000c270 8000c270        0     1         __bss_end = .
+8000c270 8000c270        0     1 __heap_start = __bss_end
+       0        0       2a     1 .riscv.attributes
+       0        0       2a     1         <internal>:(.riscv.attributes)
+       0        0       3c     1 .comment
+       0        0       3c     1         <internal>:(.comment)
+8000c270 8000c270        0     1 
+8000c270 8000c270        0     1 
+8000c270 8000c270        0     1 
+       0        0      610     4 .symtab
+       0        0      610     4         <internal>:(.symtab)
+       0        0       4f     1 .shstrtab
+       0        0       4f     1         <internal>:(.shstrtab)
+       0        0      31d     1 .strtab
+       0        0      31d     1         <internal>:(.strtab)

@@ -7,19 +7,19 @@ inner_mul_row:
     #and also to have space for two row pointers for s rows 6 and 7
 
     addi    sp, sp, -128
-    sd      s0,   0(sp)
-    sd      s1,   8(sp)
-    sd      s2,  16(sp)
-    sd      s3,  24(sp)
-    sd      s4,  32(sp)
-    sd      s5,  40(sp)
-    sd      s6,  48(sp)
-    sd      s7,  56(sp)
-    sd      s8,  64(sp)
-    sd      s9,  72(sp)
-    sd      s10, 80(sp)
-    sd      s11, 88(sp)
-    sd      ra,  96(sp)
+    sw      s0,   0(sp)
+    sw      s1,   8(sp)
+    sw      s2,  16(sp)
+    sw      s3,  24(sp)
+    sw      s4,  32(sp)
+    sw      s5,  40(sp)
+    sw      s6,  48(sp)
+    sw      s7,  56(sp)
+    sw      s8,  64(sp)
+    sw      s9,  72(sp)
+    sw      s10, 80(sp)
+    sw      s11, 88(sp)
+    sw      ra,  96(sp)
     # sp+104: row 6 pointer
     # sp+112: row 7 pointer
 
@@ -44,10 +44,10 @@ inner_mul_row:
     add     s11, a1, t0
     li      t0, 7680
     add     t1,  a1, t0
-    sd      t1, 104(sp)
+    sw      t1, 104(sp)
     li      t0, 8960
     add     t1,  a1, t0
-    sd      t1, 112(sp)
+    sw      t1, 112(sp)
 
     # number of iterations
     li      t6, 640
@@ -62,8 +62,8 @@ inner_mul_row:
     lhu     t5,    0(s11)     # s[5*640 + j]
 
     # load s_col[6] and s_col[7]
-    ld      a3, 104(sp)
-    ld      a4, 112(sp)
+    lw      a3, 104(sp)
+    lw      a4, 112(sp)
     lhu     a3, 0(a3)         # s[6*640 + j]
     lhu     a4, 0(a4)         # s[7*640 + j]
 
@@ -72,14 +72,14 @@ inner_mul_row:
 
     # multiply A_row[j] against all 8 s_col values, accumulate into s0..s7
     # builds each element of the current row of B
-    mulw    a6, a5, t0  ;  addw    s0, s0, a6
-    mulw    a6, a5, t1  ;  addw    s1, s1, a6
-    mulw    a6, a5, t2  ;  addw    s2, s2, a6
-    mulw    a6, a5, t3  ;  addw    s3, s3, a6
-    mulw    a6, a5, t4  ;  addw    s4, s4, a6
-    mulw    a6, a5, t5  ;  addw    s5, s5, a6
-    mulw    a6, a5, a3  ;  addw    s6, s6, a6
-    mulw    a6, a5, a4  ;  addw    s7, s7, a6
+    mul    a6, a5, t0  ;  add    s0, s0, a6
+    mul    a6, a5, t1  ;  add    s1, s1, a6
+    mul    a6, a5, t2  ;  add    s2, s2, a6
+    mul    a6, a5, t3  ;  add    s3, s3, a6
+    mul    a6, a5, t4  ;  add    s4, s4, a6
+    mul    a6, a5, t5  ;  add    s5, s5, a6
+    mul    a6, a5, a3  ;  add    s6, s6, a6
+    mul    a6, a5, a4  ;  add    s7, s7, a6
 
     # advance pointers by 2 bytes (one j step)
     addi    a1,  a1,  2
@@ -89,12 +89,12 @@ inner_mul_row:
     addi    s11, s11, 2
 
     # advance row 6 and row 7 pointers on stack
-    ld      a3, 104(sp)
+    lw      a3, 104(sp)
     addi    a3, a3, 2
-    sd      a3, 104(sp)
-    ld      a4, 112(sp)
+    sw      a3, 104(sp)
+    lw      a4, 112(sp)
     addi    a4, a4, 2
-    sd      a4, 112(sp)
+    sw      a4, 112(sp)
 
     addi    a2, a2, 2         # A_row pointer advance (e.g from a0 to a1)x
 
@@ -113,19 +113,19 @@ inner_mul_row:
     sh      s7, 14(a0)
 
     # restore all borrowed registers to their original values
-    ld      s0,   0(sp)
-    ld      s1,   8(sp)
-    ld      s2,  16(sp)
-    ld      s3,  24(sp)
-    ld      s4,  32(sp)
-    ld      s5,  40(sp)
-    ld      s6,  48(sp)
-    ld      s7,  56(sp)
-    ld      s8,  64(sp)
-    ld      s9,  72(sp)
-    ld      s10, 80(sp)
-    ld      s11, 88(sp)
-    ld      ra,  96(sp)
+    lw      s0,   0(sp)
+    lw      s1,   8(sp)
+    lw      s2,  16(sp)
+    lw      s3,  24(sp)
+    lw      s4,  32(sp)
+    lw      s5,  40(sp)
+    lw      s6,  48(sp)
+    lw      s7,  56(sp)
+    lw      s8,  64(sp)
+    lw      s9,  72(sp)
+    lw      s10, 80(sp)
+    lw      s11, 88(sp)
+    lw      ra,  96(sp)
     addi    sp, sp, 128
 
     ret

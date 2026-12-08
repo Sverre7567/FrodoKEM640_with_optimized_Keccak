@@ -5,8 +5,8 @@
 inner_mul_row_v2:
 
     addi   sp, sp, -16
-    sd s0, 0(sp)     # save s0 on stack
-    sd s1, 8(sp)     # save s1 on stack
+    sw s0, 0(sp)     # save s0 on stack
+    sw s1, 8(sp)     # save s1 on stack
 
     # s0 = current row byte offset into S^T (starts at 0, adds 1280 each iter)
     # s1 = current byte offset into out_row (starts at 0, adds 2 each iter)
@@ -28,22 +28,22 @@ inner_mul_row_v2:
 
 .Lj_loop:
 
-    lwu     a6, 0(a4)     # load A[j] and A[j+1]
-    lwu     a7, 0(a3)     # load S^T[k][j] and S^T[k][j+1]
+    lhu     a6, 0(a4)     # load A[j] and A[j+1]
+    lhu     a7, 0(a3)     # load S^T[k][j] and S^T[k][j+1]
 
-   slli t0, a6, 48
-   srli t0, t0, 48
-   slli t2, a7, 48
-   srli t2, t2, 48
+   slli t0, a6, 24
+   srli t0, t0, 24
+   slli t2, a7, 24
+   srli t2, t2, 24
 
    srli t1, a6, 16
    srli t3, a7, 16
    
-    mulw t4, t0, t2  # A[j] * S^T[k][j]
-    addw a5, a5, t4  # acc += A[j] * S^T[k][j]
+    mul t4, t0, t2  # A[j] * S^T[k][j]
+    add a5, a5, t4  # acc += A[j] * S^T[k][j]
 
-    mulw t4, t1, t3
-    addw a5, a5, t4  # acc += A[j+1] * S^T[k][j+1]
+    mul t4, t1, t3
+    add a5, a5, t4  # acc += A[j+1] * S^T[k][j+1]
 
     addi a3, a3, 4   # advance S^T pointer 
     addi a4, a4, 4   # advance A_row pointer by  
@@ -61,8 +61,8 @@ inner_mul_row_v2:
     addi t6, t6, -1  # outer loop counter decrement
     bnez t6, .Lk_loop
 
-    ld s0, 0(sp)     # restore s0
-    ld s1, 8(sp)     # restore s1
+    lw s0, 0(sp)     # restore s0
+    lw s1, 8(sp)     # restore s1
     addi sp, sp, 16
     ret
     
