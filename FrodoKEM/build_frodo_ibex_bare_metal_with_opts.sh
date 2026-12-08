@@ -10,7 +10,7 @@ done
 unset _v
 
 CC=clang
-TARGET="--target=riscv32-unknown-none-elf -march=rv32im -mabi=ilp32 -mno-relax"
+TARGET="--target=riscv32-unknown-none-elf -march=rv32im_zilsd -mabi=ilp32 -mno-relax"
 DEFINES="-DNIX -D_PPC_ -D_REFERENCE_ -D_SHAKE128_FOR_A_ -DNO_OPENSSL -DUSE_TESTING"
 INCLUDES="-Ibare_metal/include -I./src-IK -I../common -I../common/aes -I../common/sha3-improved -I../common/random"
 
